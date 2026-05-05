@@ -1,0 +1,14 @@
+target/
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+docker-compose.yml
+.m2/
+*.log
+.idea/
+*.iml
+.DS_Store
+node_modules/
+README.md
+LICENSE

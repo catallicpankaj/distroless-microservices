@@ -1,0 +1,113 @@
+Copyright (c) 2026 Pankaj Sharma. All Rights Reserved.
+
+NOTICE: All information contained herein is, and remains the property of
+Pankaj Sharma. The intellectual and technical concepts contained herein are
+proprietary to Pankaj Sharma and may be covered by patents, patent applications,
+and are protected by trade secret or copyright law.
+
+RESTRICTIONS:
+
+1. NO USE WITHOUT PERMISSION
+   You may NOT use, copy, modify, merge, publish, distribute, sublicense,
+   sell, or otherwise exploit this software or any portion of it, in source
+   or binary form, without the express prior written permission of the author.
+
+2. NO DERIVATIVE WORKS
+   You may NOT create derivative works based on this software without the
+   express prior written permission of the author.
+
+3. NO REDISTRIBUTION
+   You may NOT redistribute this software, in whole or in part, in any form,
+   without the express prior written permission of the author.
+
+4. NO COMMERCIAL USE
+   You may NOT use this software for any commercial purpose without the
+   express prior written permission of the author.
+
+5. NO REVERSE ENGINEERING
+   You may NOT reverse engineer, decompile, disassemble, or attempt to derive
+   the source code of any compiled portion of this software.
+
+PERMITTED USE:
+
+   Personal review and evaluation of the source code for non-commercial,
+   non-productive purposes is permitted, provided that this license notice
+   and all copyright notices are retained in all copies.
+
+TO OBTAIN PERMISSION:
+
+   Contact the author at: PankajSharmaHasSpoken@gmail.com
+
+   All permission requests must be made in writing and are subject to the
+   author's sole and absolute discretion.
+
+DISCLAIMER:
+
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+   CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   THE AUTHOR RESERVES THE RIGHT TO CHANGE THESE TERMS AT ANY TIME.
+
+GOVERNING LAW:
+
+   This license shall be governed by and construed in accordance with the
+   laws of India, without regard to its conflict of law principles. Any
+   disputes arising under or in connection with this license shall be subject
+   to the exclusive jurisdiction of the courts located in India.
+
+SEVERABILITY:
+
+   If any provision of this license is found to be invalid, illegal, or
+   unenforceable under applicable law, the remaining provisions shall
+   continue in full force and effect.
+
+NO IMPLIED LICENSE:
+
+   No license, right, or interest in any trademark, patent, or other
+   intellectual property right of the author is granted under this license.
+   Nothing in this license shall be construed to grant any rights by
+   implication, estoppel, or otherwise beyond those explicitly stated herein.
+
+THIRD-PARTY ACKNOWLEDGMENTS:
+
+   This software uses the following third-party components. Their licenses
+   are reproduced below for compliance purposes. These components retain
+   their original licenses; this proprietary license does not apply to them.
+
+   1. Microsoft Build of OpenJDK 17 (Runtime Image)
+      Source : mcr.microsoft.com/openjdk/jdk:17-distroless
+      License: GNU General Public License v2.0 with Classpath Exception
+               (GPL-2.0-with-classpath-exception)
+      Copyright (c) Microsoft Corporation. All rights reserved.
+      Source code available at: https://github.com/microsoft/openjdk
+
+      This product includes software developed by the OpenJDK community
+      (https://openjdk.org). The Classpath Exception permits use of the
+      OpenJDK runtime in proprietary software without imposing GPL
+      obligations on the proprietary code.
+
+   2. Google Jib Maven Plugin
+      Source : com.google.cloud.tools:jib-maven-plugin
+      License: Apache License, Version 2.0
+      Copyright (c) Google LLC. All rights reserved.
+      Source code available at: https://github.com/GoogleContainerTools/jib
+
+      Licensed under the Apache License, Version 2.0 (the "License");
+      you may not use this file except in compliance with the License.
+      You may obtain a copy of the License at:
+          http://www.apache.org/licenses/LICENSE-2.0
+
+      Unless required by applicable law or agreed to in writing, software
+      distributed under the License is distributed on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied. See the License for the specific language governing
+      permissions and limitations under the License.
+
+---
+
+Pankaj Sharma
+PankajSharmaHasSpoken@gmail.com
