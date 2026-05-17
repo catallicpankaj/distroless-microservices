@@ -1,33 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!--
+        Inherit all dependency versions, plugin management, and enforcer rules
+        from the centralized enterprise Parent POM. No Spring Boot version,
+        no compiler version, and no dependency versions are declared here —
+        they are all governed upstream by the platform team.
+    -->
+    <parent>
+        <groupId>com.enterprise.architecture</groupId>
+        <artifactId>enterprise-parent-pom</artifactId>
+        <version>1.4.2</version>
+        <!--
+            No <relativePath> here — Maven resolves the parent from Artifactory,
+            not from a local filesystem path. This is mandatory in a centralized
+            governance model so every service always pulls the authoritative version.
+        -->
+    </parent>
+
+    <!-- ── Service identity ─────────────────────────────────────────────── -->
     <groupId>com.example</groupId>
     <artifactId>distroless-microservice</artifactId>
     <version>1.0.0</version>
     <name>Distroless Microservice</name>
     <description>Spring Boot microservice with distroless Docker image</description>
 
-    <parent>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.14</version>
-        <relativePath/> <!-- lookup parent from repository -->
-    </parent>
-
     <properties>
-        <java.version>17</java.version>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <!--
+            Only service-specific, non-governed properties live here.
+            Java version and compiler source/target are inherited from the parent.
+        -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <docker.image.name>distroless-microservice</docker.image.name>
         <docker.image.tag>latest</docker.image.tag>
     </properties>
 
     <dependencies>
+        <!--
+            No versions declared on any dependency below.
+            All versions are resolved from the parent's <dependencyManagement>
+            block, which imports the Spring Boot BOM and locks log4j2.
+        -->
+
         <!-- Spring Boot Web Starter -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -40,14 +58,14 @@
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
 
-        <!-- Lombok (optional - for reducing boilerplate) -->
+        <!-- Lombok — compile-only, excluded from the final image at build time -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
 
-        <!-- Spring Boot Test Starter -->
+        <!-- Test scope — never packaged into the production JAR -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -57,7 +75,14 @@
 
     <build>
         <plugins>
-            <!-- Spring Boot Maven Plugin -->
+
+            <!--
+                Spring Boot Maven Plugin.
+                Version is inherited from the parent POM's spring-boot-starter-parent
+                BOM — do not redeclare it here.
+                Lombok is excluded from the repackaged fat JAR since it is
+                only required at compile time.
+            -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -71,14 +96,36 @@
                 </configuration>
             </plugin>
 
-            <!-- Jib Maven Plugin for building container images directly from Maven -->
+            <!--
+                Jib Maven Plugin — builds the distroless container image directly
+                from Maven without requiring a local Docker daemon. The base image
+                is the Microsoft Distroless JDK 17 image pinned in Artifactory,
+                consistent with the enterprise distroless architecture.
+
+                IMPORTANT: gcr.io/distroless/java17-alpine from the original pom.xml
+                has been replaced with the enterprise-internal Artifactory mirror of
+                mcr.microsoft.com/openjdk/jdk:17-distroless. This ensures:
+                  1. Supply chain control — no direct public registry pulls in CI.
+                  2. Consistency with the patched distroless base used across all
+                     103 microservices (OpenSSL patched, RPM manifest updated).
+                  3. Centralized base image governance by the platform team.
+
+                Plugin version is declared here because Jib is a service-level
+                tooling concern not yet managed in the enterprise parent POM.
+                If/when the platform team adds Jib to parent pluginManagement,
+                remove the <version> tag below.
+            -->
             <plugin>
                 <groupId>com.google.cloud.tools</groupId>
                 <artifactId>jib-maven-plugin</artifactId>
                 <version>3.4.0</version>
                 <configuration>
                     <from>
-                        <image>gcr.io/distroless/java17-alpine:latest</image>
+                        <!--
+                            Pull the enterprise-validated distroless base image from
+                            the internal Artifactory registry, not from a public registry.
+                        -->
+                        <image>artifactory.enterprise.internal/docker-local/openjdk/jdk:17-distroless</image>
                     </from>
                     <to>
                         <image>${docker.image.name}:${docker.image.tag}</image>
@@ -89,40 +136,33 @@
                             <port>8080</port>
                         </ports>
                         <environment>
+                            <!--
+                                UseContainerSupport lets the JVM read cgroup memory limits.
+                                MaxRAMPercentage caps heap at 75% of the container's
+                                allocated memory — safe default for distroless pods.
+                            -->
                             <JAVA_OPTS>-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0</JAVA_OPTS>
                         </environment>
                     </container>
                 </configuration>
             </plugin>
 
-            <!-- Maven Compiler Plugin (explicit configuration for Java 17) -->
+            <!--
+                Maven Compiler Plugin.
+                Version and source/target are inherited from the parent POM.
+                The explicit <configuration> block below is kept only to satisfy
+                IDEs that do not resolve inherited compiler settings correctly.
+                Remove if the platform team adds this to parent pluginManagement.
+            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
                 <configuration>
-                    <source>17</source>
-                    <target>17</target>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
                 </configuration>
             </plugin>
 
-            <!-- Maven Shade Plugin for creating fat JAR (optional) -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.5.0</version>
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <finalName>${project.artifactId}-${project.version}-uber</finalName>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 
